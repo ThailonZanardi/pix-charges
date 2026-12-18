@@ -109,11 +109,14 @@ O que o projeto deve demonstrar: Ruby e Rails, React + TypeScript, a integraçã
 | QR Code | Biblioteca |
 | CI | GitHub Actions |
 | Ambiente | Docker |
+| Ruby | 4.0.5, fixado em `.ruby-version` (o mise local não lê esse arquivo; ele serve ao CI e a quem clonar) |
+| Testes | RSpec (issue #2): muito usado no mercado brasileiro e segue na fase 2 com `rspec-rails`. Configurações recomendadas do `spec_helper.rb` ligadas, incluindo ordem aleatória e `disable_monkey_patching!` |
+| Estilo | rubocop + rubocop-rspec (carregado via `plugins:`), `NewCops: enable`, **aspas duplas** (mesmo padrão do Rails 8) |
+| Arquivos Ruby | Todo `.rb` começa com `# frozen_string_literal: true`; módulo raiz `PixCharges` em `lib/` |
 
 ### Pendentes
 | Assunto | O que falta definir |
 |---|---|
-| Testes | Minitest (padrão do Rails, sem dependência extra) ou RSpec (muito usado no mercado). Decidir na primeira tarefa |
 | Banco | MariaDB (igual ao Log Invest) ou PostgreSQL. Decidir na fase 2 |
 | Regras do BR Code | Formato confirmado; restam os pendentes da seção 3 |
 | Webhook simulado | Fazer ou não |
@@ -136,6 +139,12 @@ O número é o da issue no GitHub e o prefixo da branch.
 | 10 | README da fase 1 | `10-readme` |
 
 CI logo no início (#3) para que todo PR seguinte já seja conferido automaticamente.
+
+**Concluídas:** #1, #2.
+
+**Comandos (sempre com `bundle exec`):**
+- `bundle exec rspec`: roda os testes (`--seed N` repete uma ordem aleatória; `--only-failures` roda só os que falharam).
+- `bundle exec rubocop`: confere o estilo (`-a` aplica só correções seguras; `-A` inclui as inseguras, revisar antes).
 
 ## 6. Instruções gerais para agentes
 
