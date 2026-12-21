@@ -107,12 +107,15 @@ O que o projeto deve demonstrar: Ruby e Rails, React + TypeScript, a integraçã
 | Status "vencida" | Calculado pela data |
 | BR Code | Do zero, com testes |
 | QR Code | Biblioteca |
-| CI | GitHub Actions |
+| CI | GitHub Actions (`.github/workflows/ci.yml`, issue #3): rubocop e RSpec em todo `pull_request` e em `push` na `main`. Ruby via `ruby/setup-ruby` (lê o `.ruby-version`) com `bundler-cache: true`. A prova de "CI vermelho com teste quebrado" foi dispensada pelo proprietário |
+| Fluxo de branches | Branch da tarefa → PR direto para a `main`, com CI no PR antes do merge. Sem branch `development` (avaliada e descartada: não há deploy, e o CI já roda antes do merge). Opcional ainda não feito: ruleset na `main` exigindo o check `test` |
 | Ambiente | Docker |
 | Ruby | 4.0.5, fixado em `.ruby-version` (o mise local não lê esse arquivo; ele serve ao CI e a quem clonar) |
 | Testes | RSpec (issue #2): muito usado no mercado brasileiro e segue na fase 2 com `rspec-rails`. Configurações recomendadas do `spec_helper.rb` ligadas, incluindo ordem aleatória e `disable_monkey_patching!` |
 | Estilo | rubocop + rubocop-rspec (carregado via `plugins:`), `NewCops: enable`, **aspas duplas** (mesmo padrão do Rails 8) |
 | Arquivos Ruby | Todo `.rb` começa com `# frozen_string_literal: true`; módulo raiz `PixCharges` em `lib/` |
+| Organização do código | Um módulo por arquivo; o caminho segue o nome da constante (`PixCharges::EmvField` → `lib/pix_charges/emv_field.rb`) e o teste espelha o caminho (`spec/pix_charges/emv_field_spec.rb`) |
+| Fluxo dos testes | TDD: calcular o esperado à mão, escrever o teste, ver falhar, implementar. Descrições do `it` dizem o que o caso prova, em minúscula |
 
 ### Pendentes
 | Assunto | O que falta definir |
@@ -140,7 +143,9 @@ O número é o da issue no GitHub e o prefixo da branch.
 
 CI logo no início (#3) para que todo PR seguinte já seja conferido automaticamente.
 
-**Concluídas:** #1, #2.
+**Concluídas:** #1, #2, #3, #4.
+
+**Estado do código:** `PixCharges::EmvField.build(id, value)` monta um campo (`"53", "986"` → `"5303986"`). ID e valor entram como texto; o tamanho é calculado. Ainda sem validação de valor com mais de 99 caracteres (vai para a #8: um tamanho de 3 dígitos corromperia o código inteiro em silêncio).
 
 **Comandos (sempre com `bundle exec`):**
 - `bundle exec rspec`: roda os testes (`--seed N` repete uma ordem aleatória; `--only-failures` roda só os que falharam).
